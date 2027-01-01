@@ -1,0 +1,140 @@
+{
+  "entities": {
+    "Member": {
+      "title": "Lab Member",
+      "description": "Current lab member or alumni profile displayed on the AIMES Lab website",
+      "type": "object",
+      "properties": {
+        "nameZh": { "type": "string", "description": "Chinese name", "maxLength": 80 },
+        "nameEn": { "type": "string", "description": "English name", "maxLength": 120 },
+        "role": { "type": "string", "description": "Academic role (PI, Postdoc, PhD, Master, EMBA_Master, Undergrad, RA)", "maxLength": 30 },
+        "status": { "type": "string", "description": "Membership status (Current or Alumni)", "maxLength": 20 },
+        "joinYear": { "type": "string", "description": "Enrollment or join year", "maxLength": 10 },
+        "graduationYear": { "type": "string", "description": "Graduation year for alumni", "maxLength": 10 },
+        "researchTopic": { "type": "string", "description": "Research topic or expertise", "maxLength": 400 },
+        "orcid": { "type": "string", "description": "ORCID identifier", "maxLength": 30 },
+        "photoUrl": { "type": "string", "description": "Public portrait URL", "maxLength": 1024 },
+        "thesisTitle": { "type": "string", "description": "Thesis title for alumni", "maxLength": 300 },
+        "destination": { "type": "string", "description": "Current affiliation or post-graduation destination", "maxLength": 200 },
+        "displayOrder": { "type": "number", "description": "Sorting order" },
+        "ownerId": { "type": "string", "description": "Creator UID", "maxLength": 128 },
+        "createdAt": { "type": "string", "description": "ISO creation timestamp", "maxLength": 40 },
+        "updatedAt": { "type": "string", "description": "ISO update timestamp", "maxLength": 40 }
+      },
+      "required": ["nameZh", "nameEn", "role", "status", "joinYear", "graduationYear", "researchTopic", "orcid", "photoUrl", "thesisTitle", "destination", "displayOrder", "ownerId", "createdAt", "updatedAt"]
+    },
+    "Publication": {
+      "title": "Publication",
+      "description": "Peer-reviewed publication synced from ORCID or manually added",
+      "type": "object",
+      "properties": {
+        "year": { "type": "number", "description": "Publication year" },
+        "title": { "type": "string", "description": "Paper title", "maxLength": 500 },
+        "authors": { "type": "string", "description": "Author list with corresponding * markers", "maxLength": 1500 },
+        "journal": { "type": "string", "description": "Journal name", "maxLength": 200 },
+        "volumeIssue": { "type": "string", "description": "Volume and issue", "maxLength": 60 },
+        "pages": { "type": "string", "description": "Page range or article number", "maxLength": 60 },
+        "impactFactor": { "type": "number", "description": "Journal Impact Factor (0 if unavailable)" },
+        "isCorresponding": { "type": "boolean", "description": "Whether PI is corresponding author" },
+        "isHighlight": { "type": "boolean", "description": "Featured research highlight" },
+        "doi": { "type": "string", "description": "Normalized DOI string", "maxLength": 200 },
+        "url": { "type": "string", "description": "Link to paper or DOI URL", "maxLength": 1024 },
+        "source": { "type": "string", "description": "Record origin (orcid, migrated_doc, manual)", "maxLength": 30 },
+        "ownerId": { "type": "string", "description": "Creator UID", "maxLength": 128 },
+        "createdAt": { "type": "string", "description": "ISO creation timestamp", "maxLength": 40 },
+        "updatedAt": { "type": "string", "description": "ISO update timestamp", "maxLength": 40 }
+      },
+      "required": ["year", "title", "authors", "journal", "volumeIssue", "pages", "impactFactor", "isCorresponding", "isHighlight", "doi", "url", "source", "ownerId", "createdAt", "updatedAt"]
+    },
+    "JournalIF": {
+      "title": "Journal Impact Factor",
+      "description": "Journal Impact Factor lookup entry updated annually from JCR",
+      "type": "object",
+      "properties": {
+        "journalName": { "type": "string", "description": "Canonical journal name", "maxLength": 200 },
+        "impactFactor": { "type": "number", "description": "Current JCR Impact Factor" },
+        "jcrYear": { "type": "number", "description": "JCR edition year" },
+        "ownerId": { "type": "string", "description": "Creator UID", "maxLength": 128 },
+        "createdAt": { "type": "string", "description": "ISO creation timestamp", "maxLength": 40 },
+        "updatedAt": { "type": "string", "description": "ISO update timestamp", "maxLength": 40 }
+      },
+      "required": ["journalName", "impactFactor", "jcrYear", "ownerId", "createdAt", "updatedAt"]
+    },
+    "NewsItem": {
+      "title": "Lab News",
+      "description": "Lab announcements, awards, and milestones",
+      "type": "object",
+      "properties": {
+        "date": { "type": "string", "description": "Date in YYYY-MM-DD format", "maxLength": 20 },
+        "category": { "type": "string", "description": "News category (Award, Publication, Activity, Recruitment, Announcement)", "maxLength": 30 },
+        "title": { "type": "string", "description": "Headline", "maxLength": 400 },
+        "highlight": { "type": "boolean", "description": "Pinned highlight flag" },
+        "photoUrl": { "type": "string", "description": "Optional photo URL", "maxLength": 1024 },
+        "ownerId": { "type": "string", "description": "Creator UID", "maxLength": 128 },
+        "createdAt": { "type": "string", "description": "ISO creation timestamp", "maxLength": 40 },
+        "updatedAt": { "type": "string", "description": "ISO update timestamp", "maxLength": 40 }
+      },
+      "required": ["date", "category", "title", "highlight", "photoUrl", "ownerId", "createdAt", "updatedAt"]
+    },
+    "GalleryAlbum": {
+      "title": "Activity Album",
+      "description": "Lab activity photo album linked to Google Drive folder and preview images",
+      "type": "object",
+      "properties": {
+        "date": { "type": "string", "description": "Event date in YYYY-MM-DD format", "maxLength": 20 },
+        "title": { "type": "string", "description": "Album title", "maxLength": 200 },
+        "description": { "type": "string", "description": "Short event description", "maxLength": 500 },
+        "driveFolderUrl": { "type": "string", "description": "Google Drive album folder URL", "maxLength": 1024 },
+        "coverUrl": { "type": "string", "description": "Cover image URL", "maxLength": 1024 },
+        "photos": { "type": "array", "description": "List of photo URLs (max 30)", "maxItems": 30 },
+        "visible": { "type": "boolean", "description": "Display on public site" },
+        "ownerId": { "type": "string", "description": "Creator UID", "maxLength": 128 },
+        "createdAt": { "type": "string", "description": "ISO creation timestamp", "maxLength": 40 },
+        "updatedAt": { "type": "string", "description": "ISO update timestamp", "maxLength": 40 }
+      },
+      "required": ["date", "title", "description", "driveFolderUrl", "coverUrl", "photos", "visible", "ownerId", "createdAt", "updatedAt"]
+    },
+    "LabSettings": {
+      "title": "Lab Settings",
+      "description": "Lab integration settings including ORCID ID, spreadsheet URL, and sync metadata",
+      "type": "object",
+      "properties": {
+        "orcidId": { "type": "string", "description": "PI ORCID ID for publication sync", "maxLength": 30 },
+        "googleSheetUrl": { "type": "string", "description": "Linked Google Sheets database URL", "maxLength": 1024 },
+        "drivePhotosUrl": { "type": "string", "description": "Linked Google Drive photos root URL", "maxLength": 1024 },
+        "lastOrcidSyncAt": { "type": "string", "description": "Last successful ORCID sync timestamp", "maxLength": 40 },
+        "lastSyncSummary": { "type": "string", "description": "Human-readable last sync summary", "maxLength": 300 },
+        "ownerId": { "type": "string", "description": "Creator UID", "maxLength": 128 },
+        "createdAt": { "type": "string", "description": "ISO creation timestamp", "maxLength": 40 },
+        "updatedAt": { "type": "string", "description": "ISO update timestamp", "maxLength": 40 }
+      },
+      "required": ["orcidId", "googleSheetUrl", "drivePhotosUrl", "lastOrcidSyncAt", "lastSyncSummary", "ownerId", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/members/{memberId}": {
+      "schema": "Member",
+      "description": "AIMES Lab current members and alumni"
+    },
+    "/publications/{pubId}": {
+      "schema": "Publication",
+      "description": "AIMES Lab peer-reviewed journal publications"
+    },
+    "/journal_ifs/{journalId}": {
+      "schema": "JournalIF",
+      "description": "JCR Journal Impact Factor lookup table"
+    },
+    "/news/{newsId}": {
+      "schema": "NewsItem",
+      "description": "Lab awards, announcements, and news"
+    },
+    "/albums/{albumId}": {
+      "schema": "GalleryAlbum",
+      "description": "Lab group activity photo albums"
+    },
+    "/lab_settings/{settingId}": {
+      "schema": "LabSettings",
+      "description": "Lab synchronization settings and external sheet/drive links"
+    }
+  }
+}

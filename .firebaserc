@@ -1,0 +1,6 @@
+{
+  "projects": {
+    "default": "tenacious-isomer-xtpdm",
+    "production": "tenacious-isomer-xtpdm"
+  }
+}
