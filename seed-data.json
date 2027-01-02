@@ -859,8 +859,12 @@
       "title": "2026 實驗室尾牙",
       "description": "AIMES Lab 實驗室活動相簿（Google Drive 資料夾：2026/02/06尾牙）",
       "driveFolderUrl": "https://drive.google.com/drive/folders/1Oa6RhId4WRGoOPD58E3ImTsa_80Lp3Tn",
-      "coverUrl": "",
-      "photos": [],
+      "coverUrl": "https://aimes-nchu.cloud.run/images/albums/album-001_1.webp",
+      "photos": [
+        "https://aimes-nchu.cloud.run/images/albums/album-001_1.webp",
+        "https://aimes-nchu.cloud.run/images/albums/album-001_2.webp",
+        "https://aimes-nchu.cloud.run/images/albums/album-001_3.webp"
+      ],
       "visible": true,
       "ownerId": "system-seed",
       "createdAt": "2026-12-31T00:00:00.000Z",
@@ -872,8 +876,12 @@
       "title": "2025 中秋節聚會",
       "description": "AIMES Lab 實驗室活動相簿（Google Drive 資料夾：20251016中秋節）",
       "driveFolderUrl": "https://drive.google.com/drive/folders/1JSO1NHKuoODaXynOC_yJIgl9XF7J5YUJ",
-      "coverUrl": "",
-      "photos": [],
+      "coverUrl": "https://aimes-nchu.cloud.run/images/albums/album-002_1.webp",
+      "photos": [
+        "https://aimes-nchu.cloud.run/images/albums/album-002_1.webp",
+        "https://aimes-nchu.cloud.run/images/albums/album-002_2.webp",
+        "https://aimes-nchu.cloud.run/images/albums/album-002_3.webp"
+      ],
       "visible": true,
       "ownerId": "system-seed",
       "createdAt": "2026-12-31T00:00:00.000Z",
@@ -885,8 +893,12 @@
       "title": "2025 碩士班畢業生合影",
       "description": "AIMES Lab 實驗室活動相簿（Google Drive 資料夾：20250819碩士畢業生）",
       "driveFolderUrl": "https://drive.google.com/drive/folders/1R43qWTIkrZWYasDJx38vkC4ra6rccNzd",
-      "coverUrl": "",
-      "photos": [],
+      "coverUrl": "https://aimes-nchu.cloud.run/images/albums/album-003_1.webp",
+      "photos": [
+        "https://aimes-nchu.cloud.run/images/albums/album-003_1.webp",
+        "https://aimes-nchu.cloud.run/images/albums/album-003_2.webp",
+        "https://aimes-nchu.cloud.run/images/albums/album-003_3.webp"
+      ],
       "visible": true,
       "ownerId": "system-seed",
       "createdAt": "2026-12-31T00:00:00.000Z",
@@ -898,8 +910,12 @@
       "title": "2025 碩專班畢業生合影",
       "description": "AIMES Lab 實驗室活動相簿（Google Drive 資料夾：20250603碩專班畢業生）",
       "driveFolderUrl": "https://drive.google.com/drive/folders/18hSE6L971hgihsiSSspTesYSvo2ktNkJ",
-      "coverUrl": "",
-      "photos": [],
+      "coverUrl": "https://aimes-nchu.cloud.run/images/albums/album-004_1.webp",
+      "photos": [
+        "https://aimes-nchu.cloud.run/images/albums/album-004_1.webp",
+        "https://aimes-nchu.cloud.run/images/albums/album-004_2.webp",
+        "https://aimes-nchu.cloud.run/images/albums/album-004_3.webp"
+      ],
       "visible": true,
       "ownerId": "system-seed",
       "createdAt": "2026-12-31T00:00:00.000Z",
@@ -911,8 +927,11 @@
       "title": "2025/04/01 實驗室活動",
       "description": "AIMES Lab 實驗室活動相簿（Google Drive 資料夾：20250401）",
       "driveFolderUrl": "https://drive.google.com/drive/folders/1tkaWt8NqmoOs8zt0GoEDeD6ziXtQb2yt",
-      "coverUrl": "",
-      "photos": [],
+      "coverUrl": "https://aimes-nchu.cloud.run/images/albums/album-005_1.webp",
+      "photos": [
+        "https://aimes-nchu.cloud.run/images/albums/album-005_1.webp",
+        "https://aimes-nchu.cloud.run/images/albums/album-005_2.webp"
+      ],
       "visible": true,
       "ownerId": "system-seed",
       "createdAt": "2026-12-31T00:00:00.000Z",
@@ -924,8 +943,12 @@
       "title": "2025 實驗室尾牙",
       "description": "AIMES Lab 實驗室活動相簿（Google Drive 資料夾：20250117尾牙）",
       "driveFolderUrl": "https://drive.google.com/drive/folders/174F9UWvX95D5xBcSPYrFYA1RbgYQ0CUT",
-      "coverUrl": "",
-      "photos": [],
+      "coverUrl": "https://aimes-nchu.cloud.run/images/albums/album-006_1.webp",
+      "photos": [
+        "https://aimes-nchu.cloud.run/images/albums/album-006_1.webp",
+        "https://aimes-nchu.cloud.run/images/albums/album-006_2.webp",
+        "https://aimes-nchu.cloud.run/images/albums/album-006_3.webp"
+      ],
       "visible": true,
       "ownerId": "system-seed",
       "createdAt": "2026-12-31T00:00:00.000Z",
@@ -937,8 +960,12 @@
       "title": "2024 碩士班謝師宴",
       "description": "AIMES Lab 實驗室活動相簿（Google Drive 資料夾：20240828碩士班謝師宴）",
       "driveFolderUrl": "https://drive.google.com/drive/folders/19wTsUpAfJAl_Oh2HxoO1-poxJ0ZDRQTL",
-      "coverUrl": "",
-      "photos": [],
+      "coverUrl": "https://aimes-nchu.cloud.run/images/albums/album-007_1.webp",
+      "photos": [
+        "https://aimes-nchu.cloud.run/images/albums/album-007_1.webp",
+        "https://aimes-nchu.cloud.run/images/albums/album-007_2.webp",
+        "https://aimes-nchu.cloud.run/images/albums/album-007_3.webp"
+      ],
       "visible": true,
       "ownerId": "system-seed",
       "createdAt": "2026-12-31T00:00:00.000Z",

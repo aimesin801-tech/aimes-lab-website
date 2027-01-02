@@ -2,80 +2,99 @@
 <html lang="zh-Hant">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>AIMES Lab | 先進智慧能源永續材料實驗室 — 國立中興大學材料系</title>
     <meta name="description" content="Advanced Intelligent Materials for Energy and Sustainability Laboratory (AIMES Lab), Prof. Heng-Jui Liu, Department of Materials Science and Engineering, National Chung Hsing University." />
+    <meta name="theme-color" content="#0A1929" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
-    <header class="site-header">
+    <!-- Top Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+    <header class="site-header" id="siteHeader">
       <div class="container header-inner">
         <a href="#top" class="brand">
-          <div class="brand-mark" aria-hidden="true">⚛</div>
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 28 28" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8">
+              <polygon points="14,3 24,9 24,19 14,25 4,19 4,9" />
+              <circle cx="14" cy="14" r="3.2" fill="currentColor" />
+              <line x1="14" y1="3" x2="14" y2="10.8" />
+              <line x1="24" y1="19" x2="16.8" y2="15.6" />
+              <line x1="4" y1="19" x2="11.2" y2="15.6" />
+            </svg>
+          </div>
           <div>
             <div class="brand-title">AIMES Lab</div>
             <div class="brand-sub">先進智慧能源永續材料實驗室 · 興大材料</div>
           </div>
         </a>
         <nav class="nav-links" id="navLinks">
-          <a href="#research">研究領域</a>
-          <a href="#publications">論文著作</a>
-          <a href="#members">實驗室成員</a>
-          <a href="#gallery">活動相簿</a>
-          <a href="#news">最新消息</a>
-          <a href="#contact">聯絡我們</a>
+          <a href="#highlights" data-nav-section="highlights">研究亮點</a>
+          <a href="#research" data-nav-section="research">研究領域</a>
+          <a href="#publications" data-nav-section="publications">論文著作</a>
+          <a href="#members" data-nav-section="members">研究團隊</a>
+          <a href="#gallery" data-nav-section="gallery">活動相簿</a>
+          <a href="#news" data-nav-section="news">最新消息</a>
           <button type="button" id="openAdminBtn" class="btn-admin">管理登入</button>
         </nav>
         <div class="mobile-actions">
           <button type="button" id="openAdminBtnMobile" class="btn-admin">管理</button>
-          <button type="button" id="mobileMenuBtn" class="btn-icon" aria-label="展開選單">☰</button>
         </div>
-      </div>
-      <div class="mobile-drawer hidden" id="mobileDrawer">
-        <a href="#research">研究領域</a>
-        <a href="#publications">論文著作</a>
-        <a href="#members">實驗室成員</a>
-        <a href="#gallery">活動相簿</a>
-        <a href="#news">最新消息</a>
-        <a href="#contact">聯絡我們</a>
       </div>
     </header>
 
     <main id="top">
-      <!-- Hero -->
-      <section class="hero">
-        <div class="hero-glow hero-glow-1"></div>
-        <div class="hero-glow hero-glow-2"></div>
-        <div class="container hero-inner">
-          <div class="hero-pill">國立中興大學 材料科學與工程學系 · NCHU MSE</div>
-          <h1 class="hero-title">Advanced Intelligent Materials for Energy and Sustainability Laboratory</h1>
-          <p class="hero-subtitle">先進智慧能源永續材料實驗室（AIMES Lab）</p>
-          <p class="hero-desc">
-            We are dedicated to developing advanced functional and low-dimensional transition metal compound &amp; ceramic materials for energy conversion and environmental sustainability applications, including catalytic hydrogen production, piezocatalysis, and organic degradation.
-          </p>
-          <div class="hero-actions">
-            <a href="#publications" class="btn-primary">瀏覽論文著作</a>
-            <a id="heroOrcidLink" href="https://orcid.org/0000-0002-0745-9370" target="_blank" rel="noopener noreferrer" class="btn-glass">ORCID: 0000-0002-0745-9370 ↗</a>
-            <a href="#contact" class="btn-outline-light">加入實驗室／聯絡我們</a>
+      <!-- Interactive 3D Crystal Hero -->
+      <section class="hero" data-section="top">
+        <div class="hero-ambient" aria-hidden="true"></div>
+        <div class="container hero-layout">
+          <div class="hero-copy">
+            <p class="hero-dept">國立中興大學 材料科學與工程學系 · Department of Materials Science and Engineering, NCHU</p>
+            <h1 class="hero-title">Advanced Intelligent Materials for Energy &amp; Sustainability</h1>
+            <p class="hero-subtitle">先進智慧能源永續材料實驗室（AIMES Lab）</p>
+            <p class="hero-desc">
+              我們專注於開發高熵鈣鈦礦氧化物、二維過渡金屬硫化物異質結構與低維度功能性陶瓷薄膜，結合同步輻射晶體與電子結構解析，推動綠氫電催化、壓電環境降解與智慧能源轉換應用。
+            </p>
+            <div class="hero-actions">
+              <a href="#highlights" class="btn-primary">探索研究亮點</a>
+              <a href="#publications" class="btn-glass">期刊論文著作</a>
+              <a id="heroOrcidLink" href="https://orcid.org/0000-0002-0745-9370" target="_blank" rel="noopener noreferrer" class="btn-outline-light">ORCID ↗</a>
+            </div>
           </div>
+
+          <!-- Interactive 3D High-Entropy Perovskite Lattice Canvas -->
+          <div class="crystal-stage">
+            <canvas id="crystalCanvas" width="460" height="420" aria-label="互動式 3D 高熵鈣鈦礦晶格模型"></canvas>
+            <div class="crystal-controls">
+              <div class="crystal-caption">
+                <span class="crystal-formula">ABO₃ High-Entropy Perovskite</span>
+                <span class="crystal-hint">拖曳旋轉晶格 · 點擊觸發壓電極化脈衝</span>
+              </div>
+              <button type="button" id="pulseLatticeBtn" class="btn-pulse">激發壓電脈衝</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="container">
           <div class="hero-metrics">
-            <div>
-              <div class="metric-val" id="metricPubs">—</div>
+            <div class="metric-cell">
+              <div class="metric-val" id="metricPubs" data-count="0">0</div>
               <div class="metric-label">期刊論文收錄（2021–2026）</div>
             </div>
-            <div>
-              <div class="metric-val accent" id="metricMaxIf">—</div>
-              <div class="metric-label">最高單篇期刊 Impact Factor</div>
+            <div class="metric-cell">
+              <div class="metric-val accent" id="metricMaxIf" data-count="0">0.0</div>
+              <div class="metric-label">最高期刊 Impact Factor</div>
             </div>
-            <div>
-              <div class="metric-val" id="metricNews">—</div>
-              <div class="metric-label">近期師生得獎與榮譽</div>
+            <div class="metric-cell">
+              <div class="metric-val" id="metricNews" data-count="0">0</div>
+              <div class="metric-label">近期師生獲獎與榮譽</div>
             </div>
-            <div>
-              <div class="metric-val" id="metricAlbums">—</div>
+            <div class="metric-cell">
+              <div class="metric-val" id="metricAlbums" data-count="0">0</div>
               <div class="metric-label">實驗室活動相簿紀錄</div>
             </div>
           </div>
@@ -84,120 +103,163 @@
 
       <div id="globalError" role="alert" class="container alert-error hidden"></div>
 
-      <!-- Research -->
-      <section id="research" class="section container">
-        <div class="section-head">
-          <div class="eyebrow">Research Focus</div>
-          <h2>核心研究領域</h2>
+      <!-- Research Highlights Interactive Carousel (Real Lab Figures!) -->
+      <section id="highlights" class="section container reveal" data-section="highlights">
+        <div class="section-head row-between">
+          <div>
+            <div class="eyebrow">Research Highlights</div>
+            <h2>代表性研究成果亮點</h2>
+          </div>
+          <div class="carousel-nav">
+            <button type="button" id="hlPrevBtn" class="circle-btn" aria-label="上一篇亮點">←</button>
+            <span class="carousel-counter" id="hlCounter">1 / 5</span>
+            <button type="button" id="hlNextBtn" class="circle-btn" aria-label="下一篇亮點">→</button>
+          </div>
         </div>
-        <div class="grid-3">
-          <article class="card research-card">
-            <div class="icon-badge">⚡</div>
-            <h3>高熵鈣鈦礦與電化學／壓電催化</h3>
-            <p class="card-en">High-Entropy Perovskites &amp; Electrocatalysis</p>
-            <p class="card-body">探索高熵氧化物與鈣鈦礦材料之晶格應變、表面靜電調控與氧空缺機制，應用於高效水分解產氫（HER / OER）與環境有機污染物降解。</p>
-            <div class="tag-row">
-              <span class="tag">High-Entropy Perovskites</span>
-              <span class="tag">Water Splitting</span>
-              <span class="tag">Piezocatalysis</span>
+
+        <div class="highlight-stage" id="highlightStage">
+          <div class="highlight-media" id="highlightMediaBtn" role="button" tabindex="0" aria-label="放大檢視研究亮點圖片">
+            <img id="hlImage" src="/images/highlights/hl1_nano_energy.webp" alt="Research Highlight" loading="eager" />
+            <span class="zoom-hint">點擊全螢幕放大檢視</span>
+          </div>
+          <div class="highlight-info">
+            <div class="highlight-badges" id="hlBadges"></div>
+            <h3 id="hlTitleZh"></h3>
+            <p class="hl-title-en" id="hlTitleEn"></p>
+            <p class="hl-summary" id="hlSummary"></p>
+            <div class="hl-footer">
+              <span class="hl-journal" id="hlJournal"></span>
+              <a href="#publications" class="link-accent">查看完整論文清單 →</a>
             </div>
-          </article>
-          <article class="card research-card">
-            <div class="icon-badge">◈</div>
-            <h3>二維過渡金屬硫化物與異質結構</h3>
-            <p class="card-en">2D Transition Metal Dichalcogenides &amp; Heterojunctions</p>
-            <p class="card-body">開發低維度過渡金屬化合物（TMDs）與二維異質接面材料，結合光電催化與自供電摩擦奈米發電機，拓展智慧感測與永續能源轉換應用。</p>
-            <div class="tag-row">
-              <span class="tag">2D TMDs</span>
-              <span class="tag">Heterojunctions</span>
-              <span class="tag">Triboelectric Devices</span>
+          </div>
+        </div>
+
+        <div class="highlight-thumbs" id="hlThumbs" role="tablist" aria-label="選擇研究亮點"></div>
+      </section>
+
+      <!-- Interactive Research Field Explorer (Real TEM / EDS / Crystal Diagrams!) -->
+      <section id="research" class="section section-alt reveal" data-section="research">
+        <div class="container">
+          <div class="section-head">
+            <div class="eyebrow">Research Focus</div>
+            <h2>核心研究領域與材料微結構</h2>
+          </div>
+
+          <div class="research-tabs" id="researchTabs" role="tablist"></div>
+
+          <div class="research-showcase">
+            <div class="research-figure-box" id="researchFigureBtn" role="button" tabindex="0" aria-label="放大檢視研究結構圖">
+              <img id="researchImg" src="/images/research/heps.webp" alt="High Entropy Oxides HRTEM and EDS Mapping" loading="lazy" />
+              <span class="zoom-hint">點擊放大檢視 HRTEM / 結構圖</span>
             </div>
-          </article>
-          <article class="card research-card">
-            <div class="icon-badge">🔬</div>
-            <h3>可撓性功能氧化物薄膜與同步輻射結構分析</h3>
-            <p class="card-en">Functional Oxide Thin Films &amp; Synchrotron Analysis</p>
-            <p class="card-body">透過脈衝雷射沉積與磊晶成長製備可撓性功能性陶瓷與鐵電薄膜，結合國家同步輻射研究中心（NSRRC）X光吸收光譜與繞射技術解析晶體與電子結構。</p>
-            <div class="tag-row">
-              <span class="tag">Flexible Oxides</span>
-              <span class="tag">Ferroelectrics</span>
-              <span class="tag">Synchrotron XAS/XRD</span>
+            <div class="research-detail">
+              <div class="research-kicker" id="researchEn"></div>
+              <h3 id="researchZh"></h3>
+              <p class="research-desc" id="researchDesc"></p>
+              <ul class="research-bullets" id="researchBullets"></ul>
+              <div class="tag-row" id="researchTags"></div>
             </div>
-          </article>
+          </div>
         </div>
       </section>
 
-      <!-- Publications -->
-      <section id="publications" class="section section-alt">
-        <div class="container">
-          <div class="section-head row-between">
-            <div>
-              <div class="eyebrow">Publications · ORCID Synced</div>
-              <h2>期刊論文著作</h2>
-            </div>
-            <div class="muted-meta" id="pubCountMeta">載入中...</div>
+      <!-- Publications with Interactive Year Bar Chart -->
+      <section id="publications" class="section container reveal" data-section="publications">
+        <div class="section-head row-between">
+          <div>
+            <div class="eyebrow">Publications · ORCID Synced</div>
+            <h2>期刊論文著作</h2>
           </div>
+          <div class="muted-meta" id="pubCountMeta">載入中...</div>
+        </div>
 
-          <div class="filter-bar">
-            <div class="filter-row">
-              <input type="search" id="pubSearchInput" class="input-search" placeholder="搜尋論文標題、作者、期刊名稱或 DOI..." />
-              <label class="checkbox-pill">
-                <input type="checkbox" id="pubCorrCheck" />
-                <span>僅看通訊作者 (*)</span>
-              </label>
-              <label class="checkbox-pill">
-                <input type="checkbox" id="pubHighIfCheck" />
-                <span>精選高 IF（≥ 12）</span>
-              </label>
-            </div>
-            <div class="year-pills" id="pubYearPills"></div>
+        <!-- Interactive Publications-by-Year Chart -->
+        <div class="pub-chart-card">
+          <div class="pub-chart-head">
+            <span>各年度論文發表趨勢（點擊年份長條快速篩選）</span>
+            <button type="button" id="resetYearChartBtn" class="link-reset hidden">顯示全部年份</button>
           </div>
+          <div class="pub-chart-bars" id="pubChartBars"></div>
+        </div>
 
-          <div id="pubListContainer" class="pub-groups">
-            <div class="empty-state">正在載入論文清單...</div>
+        <div class="filter-bar">
+          <div class="filter-row">
+            <input type="search" id="pubSearchInput" class="input-search" placeholder="搜尋論文標題、作者、期刊名稱或 DOI..." />
+            <label class="checkbox-pill">
+              <input type="checkbox" id="pubCorrCheck" />
+              <span>僅看通訊作者 (*)</span>
+            </label>
+            <label class="checkbox-pill">
+              <input type="checkbox" id="pubHighIfCheck" />
+              <span>精選高 IF（≥ 12）</span>
+            </label>
           </div>
+          <div class="year-pills" id="pubYearPills"></div>
+        </div>
+
+        <div id="pubListContainer" class="pub-groups">
+          <div class="empty-state">正在載入論文清單...</div>
         </div>
       </section>
 
       <!-- Members -->
-      <section id="members" class="section container">
-        <div class="section-head row-between">
-          <div>
-            <div class="eyebrow">People &amp; Alumni</div>
-            <h2>研究團隊與歷屆畢業生</h2>
-          </div>
-          <div class="segmented" role="tablist">
-            <button type="button" class="seg-btn active" data-member-tab="Current">現任成員</button>
-            <button type="button" class="seg-btn" data-member-tab="Alumni" id="alumniTabBtn">歷屆畢業生（0）</button>
-          </div>
-        </div>
-        <div id="piSpotlight"></div>
-        <div id="membersContainer"></div>
-      </section>
-
-      <!-- Gallery -->
-      <section id="gallery" class="section section-alt">
+      <section id="members" class="section section-alt reveal" data-section="members">
         <div class="container">
           <div class="section-head row-between">
             <div>
-              <div class="eyebrow">Lab Life &amp; Gallery</div>
-              <h2>實驗室活動相簿</h2>
+              <div class="eyebrow">People &amp; Alumni</div>
+              <h2>研究團隊與歷屆畢業生</h2>
             </div>
-            <a id="drivePhotosRootLink" href="https://drive.google.com/drive/folders/1hMrJGOSbR9CZ7dI29xQzvFItBbOV0I-c" target="_blank" rel="noopener noreferrer" class="link-accent">瀏覽全部活動照片資料夾 ↗</a>
+            <div class="segmented" role="tablist">
+              <button type="button" class="seg-btn active" data-member-tab="Current">現任成員</button>
+              <button type="button" class="seg-btn" data-member-tab="Alumni" id="alumniTabBtn">歷屆畢業生（0）</button>
+            </div>
           </div>
-          <div id="galleryGrid" class="grid-3"></div>
+          <div id="piSpotlight"></div>
+          <div id="membersContainer"></div>
         </div>
       </section>
 
-      <!-- News -->
-      <section id="news" class="section container">
-        <div class="section-head">
-          <div class="eyebrow">Latest News &amp; Honors</div>
-          <h2>最新消息與獲獎榮譽</h2>
+      <!-- Real Photo Activity Gallery with Swipeable Lightbox -->
+      <section id="gallery" class="section container reveal" data-section="gallery">
+        <div class="section-head row-between">
+          <div>
+            <div class="eyebrow">Lab Life &amp; Gallery</div>
+            <h2>實驗室活動相簿（點擊相簿滑動瀏覽實景）</h2>
+          </div>
+          <a id="drivePhotosRootLink" href="https://drive.google.com/drive/folders/1hMrJGOSbR9CZ7dI29xQzvFItBbOV0I-c" target="_blank" rel="noopener noreferrer" class="link-accent">開啟完整 Drive 照片夾 ↗</a>
         </div>
-        <div id="newsList" class="news-list"></div>
-        <div class="center-action">
-          <button type="button" id="toggleNewsBtn" class="btn-secondary hidden">檢視全部消息</button>
+        <div id="galleryGrid" class="gallery-grid"></div>
+      </section>
+
+      <!-- News & Award Photos -->
+      <section id="news" class="section section-alt reveal" data-section="news">
+        <div class="container">
+          <div class="section-head">
+            <div class="eyebrow">Latest News &amp; Honors</div>
+            <h2>最新消息與獲獎剪影</h2>
+          </div>
+
+          <!-- Real News Photo Strip -->
+          <div class="news-photos-strip" id="newsPhotosStrip">
+            <figure class="news-photo-card" data-news-photo="0" role="button" tabindex="0">
+              <img src="/images/news/news3.webp" alt="實驗室團隊獲獎合影" loading="lazy" />
+              <figcaption>實驗室團隊研討會獲獎合影</figcaption>
+            </figure>
+            <figure class="news-photo-card" data-news-photo="1" role="button" tabindex="0">
+              <img src="/images/news/news1.webp" alt="研究生海報競賽獲獎實況" loading="lazy" />
+              <figcaption>研究生學術年會發表與獲獎紀錄</figcaption>
+            </figure>
+            <figure class="news-photo-card" data-news-photo="2" role="button" tabindex="0">
+              <img src="/images/news/news2.webp" alt="實驗室論文發表競賽獎狀與留影" loading="lazy" />
+              <figcaption>學生論文競賽榮譽留影</figcaption>
+            </figure>
+          </div>
+
+          <div id="newsList" class="news-list"></div>
+          <div class="center-action">
+            <button type="button" id="toggleNewsBtn" class="btn-secondary hidden">檢視全部消息</button>
+          </div>
         </div>
       </section>
     </main>
@@ -207,14 +269,19 @@
       <div class="container footer-grid">
         <div>
           <div class="brand footer-brand">
-            <div class="brand-mark dark" aria-hidden="true">⚛</div>
+            <div class="brand-mark dark" aria-hidden="true">
+              <svg viewBox="0 0 28 28" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8">
+                <polygon points="14,3 24,9 24,19 14,25 4,19 4,9" />
+                <circle cx="14" cy="14" r="3.2" fill="currentColor" />
+              </svg>
+            </div>
             <div>
               <div class="brand-title white">AIMES Lab</div>
               <div class="brand-sub light">先進智慧能源永續材料實驗室</div>
             </div>
           </div>
           <p class="footer-note">
-            歡迎對功能性陶瓷、高熵電催化材料、低維度過渡金屬硫化物及同步輻射結構分析有興趣的大學部專題生、碩博士生與研究人員加入我們！
+            歡迎對高熵電催化材料、二維過渡金屬硫化物、可撓性功能陶瓷薄膜及同步輻射結構分析有興趣的大學部專題生、碩博士生與研究人員加入我們！
           </p>
         </div>
         <div class="contact-block">
@@ -225,9 +292,39 @@
         </div>
       </div>
       <div class="footer-bottom">
-        © <span id="footerYear">2026</span> AIMES Lab · Department of Materials Science and Engineering, National Chung Hsing University.
+        © <span id="footerYear">2027</span> AIMES Lab · Department of Materials Science and Engineering, National Chung Hsing University.
       </div>
     </footer>
+
+    <!-- Mobile Bottom Floating Quick-Nav Dock -->
+    <nav class="mobile-dock" id="mobileDock" aria-label="手機快速導覽">
+      <a href="#top" data-dock-section="top" class="active"><span>首頁</span></a>
+      <a href="#highlights" data-dock-section="highlights"><span>亮點</span></a>
+      <a href="#research" data-dock-section="research"><span>研究</span></a>
+      <a href="#publications" data-dock-section="publications"><span>論文</span></a>
+      <a href="#members" data-dock-section="members"><span>團隊</span></a>
+      <a href="#gallery" data-dock-section="gallery"><span>相簿</span></a>
+    </nav>
+
+    <!-- Fullscreen Swipeable Lightbox -->
+    <div id="lightboxBackdrop" class="lightbox-backdrop hidden" role="dialog" aria-modal="true" aria-label="圖片瀏覽檢視器">
+      <div class="lightbox-topbar">
+        <div class="lightbox-title-wrap">
+          <span class="lightbox-counter" id="lbCounter">1 / 1</span>
+          <span class="lightbox-title" id="lbTitle"></span>
+        </div>
+        <div class="lightbox-top-actions">
+          <a id="lbExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-lb-link hidden">開啟完整 Drive 相簿 ↗</a>
+          <button type="button" id="lbCloseBtn" class="btn-lb-close" aria-label="關閉預覽">✕</button>
+        </div>
+      </div>
+      <div class="lightbox-stage" id="lbStage">
+        <button type="button" id="lbPrevBtn" class="lb-arrow left" aria-label="上一張">‹</button>
+        <img id="lbImg" src="" alt="" />
+        <button type="button" id="lbNextBtn" class="lb-arrow right" aria-label="下一張">›</button>
+      </div>
+      <div class="lightbox-caption" id="lbCaption"></div>
+    </div>
 
     <!-- Admin Drawer -->
     <div id="adminBackdrop" class="drawer-backdrop hidden" role="dialog" aria-modal="true" aria-label="AIMES Lab 管理後台">

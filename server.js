@@ -221,21 +221,42 @@ async function ensureSeeded() {
   if (seedPromise) return seedPromise;
   seedPromise = (async () => {
     const existing = await getDoc('lab_settings', 'main');
-    if (existing) return;
+    if (!existing) {
+      const collections = [
+        'members',
+        'journal_ifs',
+        'publications',
+        'news',
+        'albums',
+        'lab_settings',
+      ];
+      for (const colName of collections) {
+        const items = seedData[colName] || [];
+        for (const item of items) {
+          const { id, ...docData } = item;
+          await setDoc(colName, id, docData);
+        }
+      }
+      return;
+    }
 
-    const collections = [
-      'members',
-      'journal_ifs',
-      'publications',
-      'news',
-      'albums',
-      'lab_settings',
-    ];
-    for (const colName of collections) {
-      const items = seedData[colName] || [];
-      for (const item of items) {
-        const { id, ...docData } = item;
-        await setDoc(colName, id, docData);
+    // Idempotent backfill for previously seeded albums lacking cover/preview photos
+    const existingAlbums = await listCollection('albums');
+    const byId = new Map(existingAlbums.map((a) => [a.id, a]));
+    for (const seedAlbum of seedData.albums || []) {
+      const cur = byId.get(seedAlbum.id);
+      if (
+        cur &&
+        !cur.coverUrl &&
+        seedAlbum.coverUrl &&
+        Array.isArray(seedAlbum.photos) &&
+        seedAlbum.photos.length > 0
+      ) {
+        await patchDocFields('albums', seedAlbum.id, {
+          coverUrl: seedAlbum.coverUrl,
+          photos: seedAlbum.photos,
+          updatedAt: new Date().toISOString(),
+        });
       }
     }
   })().catch((err) => {
